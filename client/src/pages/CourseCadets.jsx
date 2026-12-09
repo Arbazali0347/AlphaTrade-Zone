@@ -1,9 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { GraduationCap, LineChart, Sliders, Eye, ShieldCheck, Compass, HelpCircle } from 'lucide-react';
-import whatsImage from "../assets/softwareCAD.jpeg" // Path to your cadet software screenshot
+import whatsImage from "../assets/softwareCAD.webp" // Path to your cadet software screenshot
+import useSEO from '../components/SEO';
 
 const CourseCadets = () => {
+
+  useSEO({
+    title: "Course Cadets | Learning Platform | Trade Alpha Zone",
+    description:
+      "Access Course Cadets, the learning platform by Trade Alpha Zone, where students can explore trading lessons, educational resources, and course materials.",
+    canonical: "https://tradealphazone.com/software/course-cadets",
+  });
+
   const deploymentSteps = [
     {
       num: "01",
@@ -29,23 +38,23 @@ const CourseCadets = () => {
 
   return (
     <div className="bg-[#010413] text-white min-h-screen overflow-hidden font-sans relative pt-24 pb-16">
-      
+
       {/* Premium Amber/Gold Tech Glows to match the Cadet Branding */}
       <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-amber-500/[0.02] blur-[150px] rounded-full pointer-events-none"></div>
       <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-blue-600/[0.03] blur-[180px] rounded-full pointer-events-none"></div>
 
       <div className="max-w-7xl mx-auto px-6 relative z-10 space-y-24">
-        
+
         {/* --- HERO SECTION --- */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center min-h-[65vh] border-b border-white/5 pb-16">
-          
+
           {/* Left Side: Core Pitch & Announcement */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/20 rounded-full w-fit mx-auto lg:mx-0">
               <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
               <span className="text-amber-400 font-black tracking-[0.2em] text-[9px] uppercase">ANNOUNCEMENT // TRAINING SUITE</span>
             </div>
-            
+
             <h1 className="text-4xl md:text-7xl font-black uppercase tracking-tighter italic leading-[0.9]">
               TAZ COURSE <br />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-yellow-200 to-orange-400">
@@ -72,27 +81,27 @@ const CourseCadets = () => {
 
           {/* Right Side: High-Quality Screenshot of Cadet Software */}
           <div className="lg:col-span-5 flex justify-center w-full">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, x: 20 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
               className="w-full max-w-[480px] aspect-[4/3] rounded-[2rem] border border-amber-500/10 bg-[#020718] relative flex items-center justify-center p-3 text-center group overflow-hidden shadow-[0_0_60px_rgba(245,158,11,0.1)] backdrop-blur-sm"
             >
               <div className="w-full h-full rounded-3xl overflow-hidden relative">
-                <img 
-                    src={whatsImage} 
-                    alt="TAZ Course Cadet Software Interface on TradingView" 
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                <img
+                  src={whatsImage}
+                  alt="TAZ Course Cadet Software Interface on TradingView"
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                
+
                 {/* Visual interface styling overlays (top bar, blur frame) */}
                 <div className="absolute top-0 left-0 right-0 h-7 bg-black/60 border-b border-white/10 flex items-center gap-1.5 px-3">
-                    <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
-                    <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
-                    <span className="text-[9px] font-mono text-zinc-500 tracking-wider ml-2">TradingView Frame v1.30</span>
+                  <div className="w-2.5 h-2.5 rounded-full bg-red-500/60" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-yellow-500/60" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-green-500/60" />
+                  <span className="text-[9px] font-mono text-zinc-500 tracking-wider ml-2">TradingView Frame v1.30</span>
                 </div>
-                
+
                 {/* Lower glow aura */}
                 <div className="absolute inset-0 bg-gradient-to-t from-amber-500/10 via-transparent to-transparent pointer-events-none" />
               </div>
@@ -115,7 +124,7 @@ const CourseCadets = () => {
               Turning Theory Into Actionable Charts
             </p>
           </div>
-          
+
           <div className="lg:col-span-7 bg-[#070f2e]/20 border border-white/5 p-8 rounded-[2rem] space-y-4">
             <p className="text-zinc-300 text-sm leading-relaxed font-medium">
               TAZ Course Cadets v1.30 gives our active trainees a seamless, practical framework to deploy the proprietary Academy signal model directly onto active **TradingView** charts.
@@ -142,7 +151,7 @@ const CourseCadets = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {deploymentSteps.map((step, i) => (
-              <div 
+              <div
                 key={i}
                 className="bg-[#040a18]/40 border border-white/5 p-8 rounded-3xl flex items-start gap-6 hover:border-amber-500/10 transition-colors duration-300 shadow-sm"
               >

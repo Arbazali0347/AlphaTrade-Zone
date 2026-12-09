@@ -2,19 +2,27 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, Users, Camera, Play, Shield, Activity } from 'lucide-react';
 import logo from "/logo.png";
-import Hamza_image_1 from "../assets/hamza-1.jpg"
-import Hamza_image_2 from "../assets/hamza-2.jpeg"
-import Hamza_image_3 from "../assets/hamza-3.jpg"
-import Hamza_image_4 from "../assets/hamza-3.jpeg"
+import Hamza_image_1 from "../assets/hamza-1.webp"
+import Hamza_image_2 from "../assets/hamza-2.webp"
+import Hamza_image_3 from "../assets/hamza-3.webp"
+import Hamza_image_4 from "../assets/hamza-3.webp"
 import team from "../assets/team.jpg"
-import team_1 from "../assets/team-1.jpg"
-import tahir from "../assets/cake.jpg"
+import team_1 from "../assets/team-1.webp"
+import tahir from "../assets/cake.webp"
 import mentorVideo from "../assets/mentorEntry.mp4";
+import useSEO from '../components/SEO';
 
 const MentorPage = () => {
   // Hamza Kayani's 4 Showcase Images
+  useSEO({
+    title: "Meet Our Mentor | Trade Alpha Zone",
+    description:
+      "Learn more about the mentor behind Trade Alpha Zone and discover their experience, teaching approach, and commitment to helping students become confident traders.",
+    canonical: "https://tradealphazone.com/mentor",
+  });
+
   const hamzaGallery = [
-    { id: 1, image: Hamza_image_1},
+    { id: 1, image: Hamza_image_1 },
     { id: 2, image: Hamza_image_2 },
     { id: 3, image: Hamza_image_3 },
     { id: 4, image: Hamza_image_4 }
@@ -40,21 +48,21 @@ const MentorPage = () => {
 
   return (
     <div className="bg-[#02040a] text-white min-h-screen py-16 px-4 md:px-8 relative font-sans overflow-hidden">
-      
+
       {/* PREMIUM GLOW AMBIANCE */}
       <div className="absolute top-0 left-1/4 w-[600px] h-[600px] bg-blue-600/[0.07] blur-[140px] rounded-full pointer-events-none" />
       <div className="absolute bottom-1/3 right-0 w-[500px] h-[500px] bg-cyan-500/[0.04] blur-[130px] rounded-full pointer-events-none" />
 
       <div className="max-w-7xl mx-auto relative z-10 space-y-24">
-        
+
         {/* --- BRAND HEADER --- */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-white/[0.04] pb-8">
           <div className="space-y-4">
             <div className="flex items-center gap-3">
               <img
-                src={logo} 
-                className="h-9 w-auto filter drop-shadow-[0_0_8px_rgba(37,99,235,0.3)]" 
-                alt="TAZ" 
+                src={logo}
+                className="h-9 w-auto filter drop-shadow-[0_0_8px_rgba(37,99,235,0.3)]"
+                alt="TAZ"
               />
               <span className="text-[9px] font-bold text-blue-400 uppercase tracking-[0.25em] bg-blue-500/10 px-3 py-1 rounded-md border border-blue-500/20">
                 Alpha Mentorship Hub
@@ -73,7 +81,7 @@ const MentorPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center bg-gradient-to-b from-[#070b1e] to-[#030511] border border-white/[0.04] rounded-[2.5rem] p-6 md:p-12 shadow-[0_50px_100px_-20px_rgba(0,0,0,0.9)] relative overflow-hidden group">
           {/* Top Line Accent Effect */}
           <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-blue-500/20 to-transparent group-hover:via-cyan-400/40 transition-all duration-700" />
-          
+
           {/* Left Side: Editorial Context */}
           <div className="lg:col-span-5 space-y-6 z-10">
             <div className="flex items-center gap-2 text-cyan-400">
@@ -88,7 +96,7 @@ const MentorPage = () => {
                 Watch the official visual entry detailing the strategic vision, execution framework, and structural mechanics behind the TAZ trading floor operation.
               </p>
             </div>
-            
+
             {/* Live Indicator Badges */}
             <div className="pt-4 flex flex-wrap gap-4 border-t border-white/[0.04]">
               <div className="flex items-center gap-2 text-[10px] font-mono text-zinc-500">
@@ -102,7 +110,7 @@ const MentorPage = () => {
 
           {/* Right Side: Sleek Non-Centered Autoplay Video Container */}
           <div className="lg:col-span-7 w-full">
-            <motion.div 
+            <motion.div
               initial={{ opacity: 0, scale: 0.98 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 0.5 }}
@@ -110,8 +118,8 @@ const MentorPage = () => {
             >
               {/* Subtle Overlay to make it premium */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none z-10" />
-              
-              <video 
+
+              <video
                 className="w-full h-full object-cover"
                 src={mentorVideo}
                 autoPlay
@@ -150,12 +158,12 @@ const MentorPage = () => {
                 whileHover={{ y: -4 }}
                 className="group aspect-[3/4] bg-[#040d21]/40 border border-white/5 rounded-2xl overflow-hidden relative shadow-lg"
               >
-                <img 
-                  src={item.image} 
+                <img
+                  src={item.image}
                   alt="Hamza Kayani"
                   className="w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-100 transition-all duration-500"
                 />
-                
+
                 <div className="absolute inset-0 p-4 flex flex-col justify-end bg-gradient-to-t from-black/90 via-transparent to-transparent">
                   <span className="text-[9px] font-black text-cyan-400 uppercase tracking-widest block">
                     {item.label || "TAZ CORE"}
@@ -182,9 +190,9 @@ const MentorPage = () => {
                 className="bg-[#030712] border border-white/5 rounded-[2rem] overflow-hidden flex flex-col group hover:border-blue-500/20 transition-all shadow-xl"
               >
                 <div className="w-full aspect-square bg-zinc-950 relative overflow-hidden border-b border-white/5">
-                  <img 
-                    src={member.image} 
-                    alt={member.name} 
+                  <img
+                    src={member.image}
+                    alt={member.name}
                     className="w-full h-full object-cover opacity-70 group-hover:opacity-100 transition-all duration-500"
                   />
                 </div>

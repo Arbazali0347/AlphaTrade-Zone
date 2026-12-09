@@ -1,18 +1,18 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { Link, useNavigate, useLocation } from 'react-router-dom'; 
-import tazLogo from "/logo.png"; 
+import { Link, useNavigate, useLocation } from 'react-router-dom';
+import tazLogo from "/logo2.png";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const navigate = useNavigate();
-  const location = useLocation(); 
+  const location = useLocation();
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+      setScrolled(window.scrollY > 15);
     };
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
@@ -21,93 +21,83 @@ const Navbar = () => {
   const navLinks = [
     { name: 'Home', href: '/' },
     { name: 'Academy', href: '/academy' },
-    { name: 'Founder', href: '/mentor' },
     { name: 'Feast', href: '/festivals' },
-    { name: 'TAZ-Youtube', href: '/youtube' },
-  ];
-
-  // Direct link configured for the Software page
-  const softwareLink = { name: 'Taz-Softwares', href: '/software/autosignal-x' };
-
-  const secondaryLinks = [
+    { name: 'Taz-Softwares', href: '/software/autosignal-x' },
     { name: 'Services', href: '/services' },
-    { name: 'Contact', href: '/contact' },
   ];
 
-  // Filter out the active routes
-  const visibleNavLinks = navLinks.filter(link => location.pathname !== link.href);
-  const isSoftwareVisible = location.pathname !== softwareLink.href;
-  const visibleSecondaryLinks = secondaryLinks.filter(link => location.pathname !== link.href);
+  const isActive = (href) => {
+    if (href === '/') return location.pathname === '/';
+    return location.pathname.startsWith(href);
+  };
 
   return (
     <>
       <nav
-        className={`fixed z-[100] left-0 right-0 mx-auto transition-all duration-500 ${
-          scrolled 
-            ? 'top-4 w-[92%] md:w-[85%] lg:w-[80%] rounded-full bg-black/75 backdrop-blur-md border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.5)]' 
-            : 'top-0 w-full bg-[#020617] border-b border-white/5'
+        className={`fixed top-0 left-0 right-0 z-[100] w-full transition-all duration-300 ${
+          scrolled
+            ? 'bg-[#070B14]/95 backdrop-blur-md border-b border-white/10 shadow-[0_8px_30px_rgba(0,0,0,0.45)]'
+            : 'bg-[#070B14] border-b border-white/[0.06]'
         }`}
       >
         <div className="max-w-7xl mx-auto px-6 md:px-10">
-          <div className={`flex justify-between items-center transition-all duration-500 ${scrolled ? 'h-14' : 'h-20'}`}>
+          <div className="flex justify-between items-center h-24">
             
-            {/* LOGO AREA */}
-            <motion.div 
-              whileHover={{ scale: 1.01 }}
-              className="flex items-center gap-3 cursor-pointer"
-              onClick={() => navigate("/")}
+            {/* FULL LOGO ONLY */}
+            <div
+              onClick={() => navigate('/')}
+              className="flex items-center cursor-pointer select-none shrink-0"
             >
-              <div className="relative">
-                <img src={tazLogo} className={`${scrolled ? 'w-10' : 'w-14'} transition-all duration-500`} alt="TAZ Logo" />
-                <div className="absolute -inset-1 bg-blue-500/20 blur-lg rounded-full -z-10" />
-              </div>
-              <div className="flex flex-col">
-                <h1 className="text-xs md:text-base font-black tracking-[0.2em] text-white leading-none">
-                  TRADE ALPHA <span className="text-blue-400">ZONE</span>
-                </h1>
-                <span className="text-[7px] tracking-[0.35em] text-zinc-500 uppercase mt-1 font-semibold">• ELITE TRADING COMMUNITY</span>
-              </div>
-            </motion.div>
-
-            {/* DESKTOP NAV */}
-            <div className="hidden md:flex items-center gap-1">
-              {visibleNavLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.href}
-                  className="px-4 py-2 text-[10px] lg:text-[11px] uppercase tracking-[0.2em] font-bold text-zinc-400 hover:text-white transition-colors"
-                >
-                  {link.name}
-                </Link>
-              ))}
-
-              {/* TAZ SOFTWARE DIRECT LINK (No dropdown, no hover, pure click) */}
-              {isSoftwareVisible && (
-                <Link
-                  to={softwareLink.href}
-                  className="px-4 py-2 text-[10px] lg:text-[11px] uppercase tracking-[0.2em] font-bold text-zinc-400 hover:text-white transition-colors"
-                >
-                  {softwareLink.name}
-                </Link>
-              )}
-
-              {visibleSecondaryLinks.map((link) => (
-                <Link
-                  key={link.name}
-                  to={link.href}
-                  className="px-4 py-2 text-[10px] lg:text-[11px] uppercase tracking-[0.2em] font-bold text-zinc-400 hover:text-white transition-colors"
-                >
-                  {link.name}
-                </Link>
-              ))}
+              <img
+                src={tazLogo}
+                alt="Trade Alpha Zone"
+                className="h-13 md:h-20 w-auto object-contain transition-transform duration-300 hover:scale-[1.02]"
+              />
             </div>
 
-            {/* MOBILE MENU TOGGLE */}
-            <button 
-              onClick={() => setIsOpen(!isOpen)} 
-              className="md:hidden text-white p-2 rounded-xl active:bg-white/5 transition-colors"
+            {/* DESKTOP NAVIGATION + RIGHT PILL CTA */}
+            <div className="hidden md:flex items-center gap-7 lg:gap-9">
+              <div className="flex items-center gap-2 lg:gap-3">
+                {navLinks.map((link) => {
+                  const active = isActive(link.href);
+                  return (
+                    <Link
+                      key={link.name}
+                      to={link.href}
+                      className={`relative px-3.5 py-2 rounded-lg text-[14px] font-medium transition-all duration-200 ${
+                        active
+                          ? 'text-[#93C5FD] bg-white/[0.05]'
+                          : 'text-slate-300 hover:text-white hover:bg-white/[0.03]'
+                      }`}
+                    >
+                      {link.name}
+                      {active && (
+                        <span className="absolute bottom-1 left-3.5 right-3.5 h-[2px] rounded-full bg-[#93C5FD]" />
+                      )}
+                    </Link>
+                  );
+                })}
+              </div>
+
+              <button
+                onClick={() => navigate('/contact')}
+                className={`px-6 py-2.5 rounded-lg text-[14px] font-semibold tracking-normal transition-all duration-200 active:scale-[0.98] cursor-pointer ${
+                  location.pathname === '/contact'
+                    ? 'bg-[#7DB5FC] text-[#070B14] ring-2 ring-[#93C5FD]/40'
+                    : 'bg-[#93C5FD] hover:bg-[#7DB5FC] text-[#070B14]'
+                }`}
+              >
+                Contact Us
+              </button>
+            </div>
+
+            {/* MOBILE MENU BUTTON */}
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              aria-label="Toggle navigation menu"
+              className="md:hidden text-slate-200 hover:text-white p-2 rounded-lg hover:bg-white/5 transition-colors"
             >
-              {isOpen ? <X size={22} /> : <Menu size={22} />}
+              {isOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
           </div>
         </div>
@@ -119,61 +109,54 @@ const Navbar = () => {
               initial={{ opacity: 0, height: 0 }}
               animate={{ opacity: 1, height: 'auto' }}
               exit={{ opacity: 0, height: 0 }}
-              transition={{ duration: 0.3 }}
-              className="md:hidden w-full bg-[#040814] border-t border-white/10 shadow-2xl overflow-hidden rounded-b-3xl"
+              transition={{ duration: 0.25 }}
+              className="md:hidden w-full bg-[#070B14] border-t border-white/10 shadow-2xl overflow-hidden"
             >
-              <div className="flex flex-col p-6 space-y-3 max-h-[80vh] overflow-y-auto">
-                {visibleNavLinks.map((link) => (
-                  <Link
-                    key={link.name}
-                    to={link.href}
-                    className="text-[11px] font-black text-zinc-400 hover:text-blue-500 uppercase tracking-[0.15em] py-2.5 border-b border-white/[0.02]"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {link.name}
-                  </Link>
-                ))}
+              <div className="flex flex-col px-6 py-5 space-y-1.5">
+                {navLinks.map((link) => {
+                  const active = isActive(link.href);
+                  return (
+                    <Link
+                      key={link.name}
+                      to={link.href}
+                      onClick={() => setIsOpen(false)}
+                      className={`flex items-center justify-between px-3.5 py-3 rounded-lg text-[15px] font-medium transition-colors ${
+                        active
+                          ? 'text-[#93C5FD] bg-white/[0.06] border-l-2 border-[#93C5FD]'
+                          : 'text-slate-300 hover:text-white hover:bg-white/[0.03]'
+                      }`}
+                    >
+                      <span>{link.name}</span>
+                      {active && (
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#93C5FD]" />
+                      )}
+                    </Link>
+                  );
+                })}
 
-                {/* TAZ SOFTWARE DIRECT LINK FOR MOBILE */}
-                {isSoftwareVisible && (
-                  <Link
-                    to={softwareLink.href}
-                    className="text-[11px] font-black text-zinc-400 hover:text-blue-500 uppercase tracking-[0.15em] py-2.5 border-b border-white/[0.02]"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {softwareLink.name}
-                  </Link>
-                )}
-
-                {visibleSecondaryLinks.map((link) => (
-                  <Link
-                    key={link.name}
-                    to={link.href}
-                    className="text-[11px] font-black text-zinc-400 hover:text-blue-500 uppercase tracking-[0.15em] py-2.5 border-b border-white/[0.02]"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    {link.name}
-                  </Link>
-                ))}
-
-                {location.pathname !== "/contact" && (
-                  <button 
-                    onClick={() => { 
-                      navigate("/contact");
+                <div className="pt-4">
+                  <button
+                    onClick={() => {
+                      navigate('/contact');
                       setIsOpen(false);
-                    }} 
-                    className="w-full mt-4 py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-[11px] font-black uppercase tracking-widest rounded-xl shadow-[0_10px_20px_rgba(37,99,235,0.2)] active:scale-[0.98] transition-transform"
+                    }}
+                    className={`w-full py-3 rounded-lg text-[#070B14] text-[15px] font-semibold transition-colors ${
+                      location.pathname === '/contact'
+                        ? 'bg-[#7DB5FC] ring-2 ring-[#93C5FD]/40'
+                        : 'bg-[#93C5FD] hover:bg-[#7DB5FC]'
+                    }`}
                   >
-                    Get Started
+                    Contact Us
                   </button>
-                )}
+                </div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </nav>
-      {/* Dynamic Structural Spacer */}
-      <div className={`${scrolled ? 'h-0' : 'h-20'} w-full bg-[#020617] transition-all duration-500`} />
+
+      {/* CLEAN SPACER FOR HERO SECTION */}
+      <div className="h-24 w-full bg-[#070B14]" />
     </>
   );
 };

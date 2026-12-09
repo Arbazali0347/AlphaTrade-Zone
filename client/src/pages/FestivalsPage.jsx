@@ -1,242 +1,332 @@
 import React, { useState, useRef } from 'react';
-import { motion } from 'framer-motion';
-import { Calendar, Sparkles, Image as ImageIcon, Volume2, VolumeX, Play, Pause, Flame, Layers } from 'lucide-react';
-import logo from "/logo.png";
-import image_1 from "../assets/past-fetival-1.jpeg";
-import image_2 from "../assets/past-fetival-2.jpeg";
-import image_3 from "../assets/past-fetival-3.jpeg";
-import image_4 from "../assets/past-fetival-4.jpeg";
+import {
+  Calendar,
+  Volume2,
+  VolumeX,
+  Play,
+  Pause,
+  ChevronLeft,
+  ChevronRight,
+  Images,
+  Sparkles,
+} from 'lucide-react';
+import PageBannerHero from '../components/PageBannerHero';
+import useSEO from '../components/SEO';
+import { useWebsiteData } from '../Context/useWebsiteData';
 
-import New_image_1 from "../assets/hamza-1.jpg";
-import New_image_2 from "../assets/hamza-2.jpg";
-import New_image_3 from "../assets/hamza-3.jpg";
-import New_image_4 from "../assets/hamza-4.jpg";
-import New_image_5 from "../assets/hamza-tahir.jpg";
-import New_image_6 from "../assets/team-1.jpg";
-import New_image_7 from "../assets/team.jpg";
-import New_image_8 from "../assets/hamza-3.jpg";
-import festivalVideo from "../assets/festival-video.mp4";
+import image_1 from '../assets/past-fetival-1.webp';
+import image_2 from '../assets/past-fetival-2.webp';
+import image_3 from '../assets/past-fetival-3.webp';
+import image_4 from '../assets/past-fetival-4.webp';
+import festivalVideo from '../assets/festival-video.mp4';
+
+const PAST_FESTIVALS = [
+  {
+    id: 1,
+    img: image_1,
+    year: '2025',
+    title: 'Annual Meetup Snapshot 01',
+  },
+  {
+    id: 2,
+    img: image_2,
+    year: '2025',
+    title: 'Annual Meetup Snapshot 02',
+  },
+  {
+    id: 3,
+    img: image_3,
+    year: '2025',
+    title: 'Annual Meetup Snapshot 03',
+  },
+  {
+    id: 4,
+    img: image_4,
+    year: '2025',
+    title: 'Annual Meetup Snapshot 04',
+  },
+];
 
 const FestivalsPage = () => {
-    const [isMuted, setIsMuted] = useState(true);
-    const [isPlaying, setIsPlaying] = useState(true);
-    const videoRef = useRef(null);
+  useSEO({
+    title: 'Festivals & Events | Trade Alpha Zone',
+    description:
+      'Explore Trade Alpha Zone festivals, community meetups, event highlights, and past memories.',
+    canonical: 'https://tradealphazone.com/festivals',
+  });
 
-    // Past Festivals with designated 2025 timestamps
-    const pastFestivals = [
-        { id: 1, img: image_1,  date: "2025" },
-        { id: 2, img: image_2,  date: "2025" },
-        { id: 3, img: image_3,  date: "2025" },
-        { id: 4, img: image_4,  date: "2025" }
-    ];
+  const [isMuted, setIsMuted] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [activePhotoId, setActivePhotoId] = useState(null);
+  const videoRef = useRef(null);
+  const { gallery, loading, error } = useWebsiteData();
 
-    // New 2026 Festival Full Images Stream (Positioned above the 2025 section)
-    const newFestival2026Images = [New_image_1, New_image_2, New_image_3, New_image_4, New_image_5, New_image_6, New_image_7, New_image_8];
-    
-    // Duplicate the array once to create a seamless infinite loop track without any visual gaps
-    const infiniteImagesTrack = [...newFestival2026Images, ...newFestival2026Images];
+  const totalSlides = gallery.length;
+  const activeIndex = Math.max(
+    0,
+    gallery.findIndex((image) => (image._id || image.url) === activePhotoId)
+  );
 
-    const toggleMute = () => {
-        if (videoRef.current) {
-            videoRef.current.muted = !videoRef.current.muted;
-            setIsMuted(videoRef.current.muted);
-        }
-    };
+  const handlePrev = () => {
+    if (!totalSlides) return;
+    const index = activeIndex === 0 ? totalSlides - 1 : activeIndex - 1;
+    setActivePhotoId(gallery[index]._id || gallery[index].url);
+  };
 
-    const togglePlay = () => {
-        if (videoRef.current) {
-            if (isPlaying) {
-                videoRef.current.pause();
-            } else {
-                videoRef.current.play();
-            }
-            setIsPlaying(!isPlaying);
-        }
-    };
+  const handleNext = () => {
+    if (!totalSlides) return;
+    const index = activeIndex === totalSlides - 1 ? 0 : activeIndex + 1;
+    setActivePhotoId(gallery[index]._id || gallery[index].url);
+  };
 
-    return (
-        <div className="bg-[#02040e] text-white min-h-screen py-16 px-4 md:px-8 relative font-sans overflow-hidden">
-            
-            {/* CINEMATIC LUXURY GRADIENT GLOW BACKGROUNDS */}
-            <div className="absolute top-0 right-1/4 w-[700px] h-[700px] bg-blue-600/[0.07] blur-[160px] rounded-full pointer-events-none" />
-            <div className="absolute bottom-1/3 left-1/4 w-[600px] h-[600px] bg-cyan-500/[0.04] blur-[140px] rounded-full pointer-events-none" />
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 w-full h-[1px] bg-gradient-to-r from-transparent via-blue-500/10 to-transparent" />
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(videoRef.current.muted);
+    }
+  };
 
-            <div className="max-w-7xl mx-auto relative z-10 space-y-20">
+  const togglePlay = () => {
+    if (videoRef.current) {
+      if (isPlaying) {
+        videoRef.current.pause();
+      } else {
+        videoRef.current.play();
+      }
+      setIsPlaying(!isPlaying);
+    }
+  };
 
-                {/* --- HEADER NAV INTERFACE --- */}
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-zinc-800/60 pb-10">
-                    <div className="space-y-4">
-                        <div className="flex items-center gap-3">
-                            <img
-                                src={logo}
-                                className="h-9 w-auto filter drop-shadow-[0_0_10px_rgba(37,99,235,0.3)]"
-                                alt="TAZ"
-                            />
-                            <span className="text-[10px] font-black text-cyan-400 uppercase tracking-[0.25em] bg-cyan-500/10 border border-cyan-500/20 px-3 py-1 rounded">
-                                SYSTEM EXPERIENCES
-                            </span>
-                        </div>
-                        <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight leading-none">
-                            TRADE ALPHA ZONE <br /> 
-                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 via-indigo-400 to-cyan-400">
-                                FESTIVAL ARENA
-                            </span>
-                        </h1>
-                    </div>
-                    <div className="flex flex-col md:items-end gap-1">
-                        <p className="text-zinc-500 text-xs font-bold uppercase tracking-[0.2em]">
-                            Connecting Elite Retail Nodes
-                        </p>
-                        <span className="text-[10px] text-zinc-600 font-mono">LOCATION // GLOBAL LIVE STREAM</span>
-                    </div>
-                </div>
+  const currentPhoto = gallery[activeIndex];
 
-                {/* --- FEATURED SECTION: MAIN VIDEO NODE --- */}
-                <div className="space-y-8">
-                    <div className="flex items-center justify-between border-b border-zinc-800/40 pb-4">
-                        <div className="flex items-center gap-3 text-blue-400">
-                            <Sparkles size={16} className="animate-spin text-cyan-400" style={{ animationDuration: '4s' }} />
-                            <h3 className="text-lg font-black uppercase tracking-wider text-white">
-                                CURRENT BROADCAST: <span className="text-cyan-400 font-mono">15 JUN SHOWCASE</span>
-                            </h3>
-                        </div>
-                        <div className="hidden sm:flex items-center gap-2 text-[11px] text-zinc-500 uppercase font-bold tracking-widest bg-zinc-900/30 px-3 py-1.5 rounded border border-zinc-800/50">
-                            <Calendar size={13} className="text-blue-500" />
-                            <span>LAUNCHED JUNE 15, 2026</span>
-                        </div>
-                    </div>
+  return (
+    <>
+      <PageBannerHero
+        badge="TAZ Events & Feast"
+        title="Festival & Community"
+        highlight="Highlights."
+        description="Watch our event showcase, browse latest festival photos with quick arrow controls, and revisit memories from our past gatherings."
+        breadcrumb="Feast"
+      />
 
-                    {/* Premium Main Video Player */}
-                    <motion.div 
-                        initial={{ opacity: 0, y: 15 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                        className="relative w-full aspect-video md:max-h-[540px] rounded-[1.5rem] overflow-hidden border border-zinc-800 shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)] bg-black group"
-                    >
-                        <video
-                            ref={videoRef}
-                            src={festivalVideo}
-                            className="w-full h-full object-cover"
-                            autoPlay
-                            loop
-                            muted={isMuted}
-                            playsInline
-                        />
+      <div className="bg-[#070B14] text-white font-sans">
+        <div className="max-w-7xl mx-auto py-12 md:py-16 px-4 sm:px-8 md:px-12 lg:px-16 space-y-16">
+          {/* --- 1. COMPACT EVENT VIDEO SHOWCASE --- */}
+          <section className="space-y-5">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.08] pb-4">
+              <div className="flex items-center gap-2.5 text-left">
+                <Sparkles className="w-4 h-4 text-[#60A5FA] shrink-0" />
+                <h2 className="text-lg sm:text-xl font-bold text-white">
+                  Event Showcase Video
+                </h2>
+              </div>
 
-                        {/* Top Ambient Edge Shade */}
-                        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-transparent to-black/30 pointer-events-none" />
-
-                        {/* Video Floating Dashboard HUD */}
-                        <div className="absolute inset-x-0 bottom-0 p-6 md:p-10 flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 z-20">
-                            <div className="space-y-3 max-w-2xl">
-                                <span className="inline-flex items-center gap-1.5 text-[10px] font-black text-cyan-400 uppercase tracking-widest bg-black/60 backdrop-blur-md border border-cyan-500/30 px-3 py-1 rounded">
-                                    <Flame size={12} className="animate-pulse text-amber-500" /> LIVE ENVIRONMENT
-                                </span>
-                                <h2 className="text-sm md:text-3xl font-extrabold uppercase text-white tracking-tight drop-shadow-lg">
-                                    The Trade Alpha Zone Festival Experience
-                                </h2>
-                            </div>
-
-                            {/* Control Panels */}
-                            <div className="flex items-center gap-3 shrink-0">
-                                <button
-                                    onClick={togglePlay}
-                                    className="p-3.5 rounded-xl bg-zinc-900/80 hover:bg-white text-white hover:text-black border border-zinc-700/50 transition-all duration-300 backdrop-blur-md shadow-xl flex items-center justify-center transform active:scale-95"
-                                >
-                                    {isPlaying ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
-                                </button>
-
-                                <button
-                                    onClick={toggleMute}
-                                    className={`p-3.5 rounded-xl transition-all duration-300 border backdrop-blur-md shadow-xl flex items-center justify-center transform active:scale-95 ${
-                                        isMuted 
-                                        ? "bg-blue-600/20 border-blue-500/30 text-blue-400 hover:bg-blue-600 hover:text-white" 
-                                        : "bg-cyan-500 text-black border-cyan-400 hover:bg-cyan-600 hover:text-white"
-                                    }`}
-                                >
-                                    {isMuted ? <VolumeX size={16} /> : <Volume2 size={16} />}
-                                </button>
-                            </div>
-                        </div>
-                    </motion.div>
-
-                    {/* --- NEW FESTIVAL 2026 STREAM: PREMIUM SMOOTH INFINITE MARQUEE --- */}
-                    <div className="space-y-3 pt-4">
-                        <div className="flex items-center gap-2 text-zinc-400 text-[11px] font-black tracking-widest uppercase">
-                            <Layers size={12} className="text-blue-500" /> New Festival 2026 Live Stream Full Images
-                        </div>
-                        <div className="w-full overflow-hidden relative rounded-2xl border border-zinc-800/40 bg-zinc-950/20 py-10 backdrop-blur-sm">
-                            {/* Left & Right Smooth Gradients for Luxury Fade Effect */}
-                            <div className="absolute left-0 inset-y-0 w-32 bg-gradient-to-r from-[#02040e] via-[#02040e]/60 to-transparent z-10 pointer-events-none" />
-                            <div className="absolute right-0 inset-y-0 w-32 bg-gradient-to-l from-[#02040e] via-[#02040e]/60 to-transparent z-10 pointer-events-none" />
-
-                            <motion.div 
-                                className="flex gap-6 w-max items-center will-change-transform"
-                                animate={{ x: ["0%", "-50%"] }}
-                                transition={{
-                                    ease: "linear",
-                                    duration: 40, // Perfectly balanced speed for smooth cinematic view
-                                    repeat: Infinity
-                                }}
-                            >
-                                {infiniteImagesTrack.map((img, index) => (
-                                    <div 
-                                        key={index} 
-                                        className="w-64 md:w-80 h-[400px] md:h-[520px] rounded-2xl overflow-hidden border border-zinc-800/60 relative group shrink-0 shadow-[0_20px_50px_rgba(0,0,0,0.6)] bg-black"
-                                    >
-                                        <img 
-                                            src={img} 
-                                            alt="New Festival 2026 Stream" 
-                                            className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105" 
-                                        />
-                                        <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-100 pointer-events-none" />
-                                    </div>
-                                ))}
-                            </motion.div>
-                        </div>
-                    </div>
-                </div>
-
-                {/* --- BOTTOM SECTION: PAST LEGACY HIGHLIGHTS (2025) --- */}
-                <div className="space-y-6 pt-6">
-                    <div className="flex items-center gap-2.5 border-b border-zinc-800/60 pb-4">
-                        <ImageIcon size={16} className="text-blue-500" />
-                        <h3 className="text-lg font-black uppercase tracking-wider text-white">PAST LEGACY HIGHLIGHTS (2025)</h3>
-                    </div>
-
-                    {/* Dynamic Responsive Luxury Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                        {pastFestivals.map((item) => (
-                            <motion.div
-                                key={item.id}
-                                whileHover={{ y: -6 }}
-                                transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                                className="bg-[#050914] border border-zinc-850 rounded-2xl overflow-hidden group hover:border-blue-500/30 transition-all shadow-2xl flex flex-col justify-between"
-                            >
-                                {/* Image Box Frame */}
-                                <div className="w-full aspect-[4/5] bg-zinc-950 relative overflow-hidden border-b border-zinc-900">
-                                    {/* Premium Timestamp Tag */}
-                                    <span className="absolute top-4 left-4 z-20 font-mono font-black text-[10px] tracking-widest text-zinc-300 bg-black/70 border border-zinc-800 px-2.5 py-1 rounded backdrop-blur-md">
-                                        {item.date}
-                                    </span>
-
-                                    <img
-                                        src={item.img}
-                                        alt="Past Festival"
-                                        className="w-full h-full object-cover opacity-60 group-hover:scale-105 group-hover:opacity-100 transition-all duration-700 ease-out"
-                                        loading="lazy"
-                                    />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-[#050914] via-transparent to-transparent opacity-90" />
-                                </div>                             
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-
+              <div className="inline-flex items-center gap-2 text-xs text-slate-400 bg-[#0B1222] px-3.5 py-1.5 rounded-full border border-white/10 w-fit">
+                <Calendar className="w-3.5 h-3.5 text-[#93C5FD]" />
+                <span>June 15, 2026</span>
+              </div>
             </div>
+
+            <div className="relative w-full max-h-[400px] sm:max-h-[440px] aspect-video rounded-2xl overflow-hidden border border-[#93C5FD]/25 bg-[#0B1222] shadow-[0_20px_50px_rgba(0,0,0,0.55)]">
+              <video
+                ref={videoRef}
+                src={festivalVideo}
+                className="w-full h-full object-cover"
+                autoPlay
+                loop
+                muted={isMuted}
+                playsInline
+              />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#070B14]/85 via-transparent to-transparent pointer-events-none" />
+
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 flex items-end justify-between gap-4 z-10">
+                <div className="space-y-1 text-left">
+                  <span className="inline-block text-[11px] font-semibold text-[#93C5FD] bg-[#070B14]/80 border border-[#93C5FD]/30 px-2.5 py-0.5 rounded-full">
+                    Showcase Clip
+                  </span>
+                  <h3 className="text-sm sm:text-lg font-bold text-white">
+                    Trade Alpha Zone Festival Experience
+                  </h3>
+                </div>
+
+                <div className="flex items-center gap-2.5 shrink-0">
+                  <button
+                    onClick={togglePlay}
+                    aria-label={isPlaying ? 'Pause video' : 'Play video'}
+                    className="w-10 h-10 rounded-xl bg-[#0B1222]/90 hover:bg-[#93C5FD] text-white hover:text-[#070B14] border border-white/15 flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    {isPlaying ? (
+                      <Pause className="w-4 h-4" />
+                    ) : (
+                      <Play className="w-4 h-4" />
+                    )}
+                  </button>
+
+                  <button
+                    onClick={toggleMute}
+                    aria-label={isMuted ? 'Unmute video' : 'Mute video'}
+                    className="w-10 h-10 rounded-xl bg-[#0B1222]/90 hover:bg-[#93C5FD] text-[#93C5FD] hover:text-[#070B14] border border-[#93C5FD]/35 flex items-center justify-center transition-colors cursor-pointer"
+                  >
+                    {isMuted ? (
+                      <VolumeX className="w-4 h-4" />
+                    ) : (
+                      <Volume2 className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* --- 2. ARROW GALLERY (LATEST IMAGE FIRST, FULL PROPORTIONS PRESERVED) --- */}
+          <section className="space-y-6">
+            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-white/[0.08] pb-4 text-left">
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#93C5FD]">
+                  <Images className="w-4 h-4 text-[#60A5FA]" />
+                  <span>Latest Event Gallery</span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                  Event Photos <span className="text-[#60A5FA]">Viewer</span>
+                </h2>
+              </div>
+
+              {totalSlides > 0 && (
+                <span className="text-xs font-medium text-slate-400">
+                  Photo {activeIndex + 1} of {totalSlides} · Use arrows to browse
+                </span>
+              )}
+            </div>
+
+            {loading ? (
+              <p className="rounded-2xl bg-[#0B1222] p-8 text-center text-sm text-slate-400">
+                Loading event photos…
+              </p>
+            ) : error ? (
+              <p role="alert" className="rounded-2xl border border-red-300/20 bg-red-300/10 p-5 text-sm text-red-200">
+                {error}
+              </p>
+            ) : currentPhoto ? (
+              <div className="rounded-2xl sm:rounded-3xl bg-[#0B1222] border border-[#93C5FD]/25 p-4 sm:p-6 space-y-5">
+              {/* Main Photo Frame + Left/Right Arrows */}
+              <div className="relative w-full h-[360px] sm:h-[460px] md:h-[500px] rounded-2xl overflow-hidden bg-[#070B14] border border-white/10 flex items-center justify-center p-2 sm:p-4">
+                <img
+                  key={activeIndex}
+                  src={currentPhoto.url}
+                  alt={currentPhoto.name}
+                  className="max-w-full max-h-full w-auto h-auto object-contain rounded-xl transition-opacity duration-200"
+                />
+
+                {/* Left Arrow Button */}
+                {totalSlides > 1 && (
+                  <button
+                    onClick={handlePrev}
+                    aria-label="Previous photo"
+                    className="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#070B14]/85 hover:bg-[#93C5FD] text-white hover:text-[#070B14] border border-[#93C5FD]/40 flex items-center justify-center shadow-lg transition-colors cursor-pointer z-10"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                )}
+
+                {/* Right Arrow Button */}
+                {totalSlides > 1 && (
+                  <button
+                    onClick={handleNext}
+                    aria-label="Next photo"
+                    className="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-[#070B14]/85 hover:bg-[#93C5FD] text-white hover:text-[#070B14] border border-[#93C5FD]/40 flex items-center justify-center shadow-lg transition-colors cursor-pointer z-10"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                )}
+
+                {/* Bottom Caption Bar */}
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#070B14] via-[#070B14]/80 to-transparent p-4 sm:px-6 flex items-center justify-between gap-3 pointer-events-none">
+                  <p className="text-xs sm:text-sm font-semibold text-white">
+                    {currentPhoto.name}
+                  </p>
+                  <span className="text-[11px] font-medium text-[#93C5FD] shrink-0">
+                    {activeIndex + 1} / {totalSlides}
+                  </span>
+                </div>
+              </div>
+
+              {/* Thumbnail Strip for Quick Selection */}
+              {totalSlides > 1 && <div className="flex items-center gap-2.5 overflow-x-auto pb-1">
+                {gallery.map((item, idx) => {
+                  const isActive = idx === activeIndex;
+                  return (
+                    <button
+                      key={idx}
+                      onClick={() => setActivePhotoId(item._id || item.url)}
+                      aria-label={`Select photo ${idx + 1}`}
+                      className={`relative w-16 h-16 sm:w-20 sm:h-20 rounded-xl overflow-hidden bg-[#070B14] border shrink-0 transition-all cursor-pointer ${
+                        isActive
+                          ? 'border-[#93C5FD] ring-2 ring-[#93C5FD]/40 scale-[1.02]'
+                          : 'border-white/10 opacity-60 hover:opacity-100'
+                      }`}
+                    >
+                      <img
+                        src={item.url}
+                        alt={item.name}
+                        className="w-full h-full object-cover"
+                      />
+                    </button>
+                  );
+                })}
+              </div>}
+            </div>
+            ) : (
+              <p className="rounded-2xl bg-[#0B1222] p-8 text-center text-sm text-slate-400">
+                No event photos have been uploaded yet.
+              </p>
+            )}
+          </section>
+
+          {/* --- 3. PAST FESTIVAL HIGHLIGHTS (2025) --- */}
+          <section className="space-y-6 border-t border-white/[0.08] pt-10">
+            <div className="space-y-1.5 text-left">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#93C5FD] block">
+                Past Archive
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white">
+                Past Festival <span className="text-[#60A5FA]">Highlights (2025)</span>
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-300 max-w-2xl">
+                Selected moments from last year’s community meetup and event sessions.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {PAST_FESTIVALS.map((item) => (
+                <div
+                  key={item.id}
+                  className="rounded-2xl bg-[#0B1222] border border-white/10 hover:border-[#93C5FD]/45 overflow-hidden transition-all duration-200 flex flex-col"
+                >
+                  <div className="relative w-full aspect-[4/5] bg-[#070B14] overflow-hidden">
+                    <span className="absolute top-3 left-3 z-10 text-xs font-semibold text-[#93C5FD] bg-[#070B14]/85 border border-[#93C5FD]/30 px-2.5 py-0.5 rounded-full">
+                      {item.year}
+                    </span>
+                    <img
+                      src={item.img}
+                      alt={item.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover transition-transform duration-300 hover:scale-[1.03]"
+                    />
+                  </div>
+                  <div className="p-4 text-left">
+                    <p className="text-xs sm:text-sm font-semibold text-white">
+                      {item.title}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
         </div>
-    );
+      </div>
+    </>
+  );
 };
 
 export default FestivalsPage;

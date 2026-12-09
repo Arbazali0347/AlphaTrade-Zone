@@ -1,26 +1,28 @@
 import React from 'react'
 import Hero from '../components/Hero'
-import SignatureShowcase from '../components/Featured'
 import LocationPreview from '../components/LocationPreview'
-import Services from '../components/WhyChooseUs'
-import YoutubeHub from '../components/YoutubeHub'
-import UpcomingTestVault from '../components/UpcomingTestVault'
+import TazProgramAndAdmission from '../components/TazProgramAndAdmission'
 import CourseCadetFeature from '../components/CourseCadetFeature'
-import AlphaZoneContactForm from '../components/AlphaZoneContactForm'
 import FeaturesGrid from '../components/FeaturesGrid'
+import WhyChooseTaz from '../components/WhyChooseTaz'
+import HowTazWorks from '../components/HowTazWorks'
+import StudentFeedbackMarquee from '../components/StudentFeedbackMarquee'
+import CtaWithBannerImage from '../components/CtaWithBannerImage'
+import ShortAbout from '../components/FounderShortSection'
 
 const Home = () => {
   return (
     <div>
         <Hero/>
         <FeaturesGrid/>
+        <HowTazWorks/>
+        <WhyChooseTaz/>
         <CourseCadetFeature/>
-        <AlphaZoneContactForm/>
-        <SignatureShowcase/>
-        <YoutubeHub/>
-        <Services/>
-        <UpcomingTestVault/>
+        <TazProgramAndAdmission/>
+        <ShortAbout/>
+        <StudentFeedbackMarquee/>
         <LocationPreview/>
+        <CtaWithBannerImage/>
     </div>
   )
 }

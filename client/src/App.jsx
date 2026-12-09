@@ -12,11 +12,9 @@ import ScrollToTop from './components/ScrollToTop'
 import WhatsAppFloating from './components/WhatsAppFloating'
 import AutoSignalX from './pages/AutoSignalX'
 import CourseCadets from './pages/CourseCadets'
-import LiveChannelPage from './pages/LiveChannelPage'
 
-// Importing the newly created Festival Popup component
 import FestivalPopup from './components/FestivalPopup'
-import AlphaZoneContactForm from './components/AlphaZoneContactForm'
+import TazProgramAndAdmission from './components/TazProgramAndAdmission'
 
 const App = () => {
   return (
@@ -37,8 +35,7 @@ const App = () => {
         <Route path='/software/autosignal-x' element={<AutoSignalX/>}/>
         <Route path='/software/course-cadets' element={<CourseCadets/>}/>
         <Route path='/festivals' element={<FestivalsPage/>}/>
-        <Route path='/youtube' element={<LiveChannelPage/>}/>
-        <Route path='/join' element={<AlphaZoneContactForm/>}/>
+        <Route path='/join' element={<TazProgramAndAdmission/>}/>
       </Routes>
       
       <Footer/>

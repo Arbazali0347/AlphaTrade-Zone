@@ -1,274 +1,281 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ShieldCheck, Monitor, Users, GraduationCap, ArrowUpRight, BarChart3, Clock, MessageSquare, MapPin } from 'lucide-react';
+import {
+  ShieldCheck,
+  Monitor,
+  Users,
+  GraduationCap,
+  MessageSquare,
+  Video,
+} from 'lucide-react';
 
-// Imported assets for local vertical auto-play videos (Ensure these are 9:16 portrait videos)
 import campusVid1 from '../assets/campus1.mp4';
 import campusVid2 from '../assets/campus2.mp4';
-import campusVid3 from '../assets/campus3.mp4';
+import useSEO from '../components/SEO';
+import PageBannerHero from '../components/PageBannerHero';
+import StudentFeedbackMarquee from '../components/StudentFeedbackMarquee';
+
+const STATS = [
+  { value: '500+', label: 'Active Students Trained' },
+  { value: '5+', label: 'Years of Market Practice' },
+  { value: '01', label: 'Flagship Program Path' },
+  { value: '24/7', label: 'Community Support' },
+];
+
+const PERKS = [
+  {
+    icon: Monitor,
+    title: 'Practical Chart Sessions',
+    desc: 'Learn through guided chart breakdowns, structured setups, and hands-on market review instead of confusing theory.',
+  },
+  {
+    icon: ShieldCheck,
+    title: 'Risk First Discipline',
+    desc: 'Every lesson emphasizes position sizing, stop-loss logic, and capital protection before looking at profit targets.',
+  },
+  {
+    icon: Users,
+    title: 'Focused Trading Community',
+    desc: 'Grow alongside serious learners focused on consistency, trade journaling, and disciplined execution.',
+  },
+];
+
+const SESSION_FEEDS = [
+  {
+    videoSrc: campusVid1,
+    tag: 'Session Feed 01',
+    title: 'Market Structure & Price Context',
+    summary:
+      'Practical walkthrough on reading trend direction, key levels, and session timing on live charts.',
+  },
+  {
+    videoSrc: campusVid2,
+    tag: 'Session Feed 02',
+    title: 'Risk Planning & Trade Execution',
+    summary:
+      'Step-by-step review of invalidation points, risk-to-reward structure, and disciplined trade management.',
+  },
+];
 
 const AcademyPage = () => {
-  const stats = [
-    { value: "3+", label: "ACTIVE CAMPUSES" },
-    { value: "500+", label: "GRADUATED TRADERS" },
-    { value: "5+", label: "YEARS OF DISCIPLINE" },
-    { value: "24/7", label: "COMMUNITY SUPPORT" }
-  ];
-
-  const perks = [
-    {
-      icon: <Monitor className="text-blue-500" size={24} />,
-      title: "LIVE TRADING FLOORS",
-      desc: "Step out of your room and trade alongside professionals in our high-tech physical trading desks."
-    },
-    {
-      icon: <ShieldCheck className="text-cyan-400" size={24} />,
-      title: "STRICT RISK PROTOCOLS",
-      desc: "We don't just teach entries. We teach capital survival and institutional risk management scripts."
-    },
-    {
-      icon: <Users className="text-blue-400" size={24} />,
-      title: "ELITE NETWORKING",
-      desc: "Surround yourself with serious individuals focused on funding, market efficiency, and wealth building."
-    }
-  ];
-
-  // Campus Data for Vertical Auto-Play Grid
-  const campuses = [
-    {
-      videoSrc: campusVid1,
-      locationName: "SHAH FAISAL CAMPUS",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=S.R+ACADEMY+Shah+Faisal+Campus"
-    },
-    {
-      videoSrc: campusVid3,
-      locationName: "LIAQUAT ALI KHAN RD CAMPUS",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=Liaquat+Ali+Khan+Rd,+Model+Colony+Block+10+Model+Colony"
-    },
-    {
-      videoSrc: campusVid2,
-      locationName: "W622+HF8, Indus Mehran",
-      mapUrl: "https://www.google.com/maps/search/?api=1&query=W622%2BHF8,+Indus+Mehran"
-    }
-  ];
+  useSEO({
+    title: 'Trading Academy | Trade Alpha Zone',
+    description:
+      'Join Trade Alpha Zone Academy to learn professional trading through structured lessons, practical guidance, risk management, and clear market education.',
+    canonical: 'https://tradealphazone.com/academy',
+  });
 
   return (
-    <div className="bg-[#010413] text-white min-h-screen overflow-hidden font-sans select-none relative">
-      
-      {/* BACKGROUND GLOWS */}
-      <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-600/10 blur-[150px] rounded-full pointer-events-none"></div>
-      <div className="absolute bottom-20 right-1/4 w-96 h-96 bg-cyan-500/5 blur-[150px] rounded-full pointer-events-none"></div>
+    <>
+      <PageBannerHero
+        badge="TAZ Trading Academy"
+        title="Structured Market"
+        highlight="Education."
+        description="Learn how financial markets move through practical chart analysis, disciplined risk management, and clear step-by-step mentorship designed for every skill level."
+        breadcrumb="Academy"
+      />
 
-      {/* --- HERO / LOGO HEADER SECTION --- */}
-      <section className="relative pt-32 pb-16 px-6 max-w-7xl mx-auto">
-        <div className="flex flex-col items-center text-center space-y-8">
-          
-          {/* Logo Integration */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6 }}
-            className="w-24 h-24 md:w-32 md:h-32 flex items-center justify-center p-2 rounded-3xl bg-white/[0.02] border border-white/10 shadow-2xl backdrop-blur-xl"
-          >
-            <img 
-              src="/logo.png" 
-              alt="Trade Alpha Zone Logo" 
-              className="w-full h-full object-contain filter drop-shadow-[0_0_15px_rgba(37,99,235,0.3)]"
-            />
-          </motion.div>
-
-          {/* Core Branding Pitch */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="space-y-4 max-w-3xl"
-          >
-            <p className="text-blue-500 font-black tracking-[0.5em] text-[10px] uppercase">The Elite Execution Hub</p>
-            <h1 className="text-5xl md:text-8xl font-black uppercase tracking-tighter italic leading-[0.85]">
-              WE ENGINEEER <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-300">PRO TRADERS.</span>
-            </h1>
-            <p className="text-zinc-400 text-sm md:text-base font-medium max-w-xl mx-auto pt-4 leading-relaxed">
-              Trade Alpha Zone is not a casual coaching center. We operate structured physical ecosystems in Pakistan built to transform raw talent into disciplined market executors.
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* --- NEW SECTION: 3 VERTICAL (TIKTOK SIZE) AUTO-PLAY VIDEOS --- */}
-      <section className="py-12 px-6 max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {campuses.map((campus, index) => (
-            <div key={index} className="bg-[#0a1120]/20 border border-white/5 rounded-[2rem] p-5 flex flex-col justify-between space-y-5 hover:border-blue-500/20 transition-all duration-300 backdrop-blur-sm">
-              
-              {/* TikTok Size (9:16) Vertical Video Wrapper */}
-              <div className="w-full aspect-[9/16] rounded-[1.5rem] overflow-hidden bg-slate-950 border border-white/5 relative shadow-inner">
-                <video 
-                  src={campus.videoSrc}
-                  className="w-full h-full object-cover"
-                  autoPlay 
-                  loop 
-                  muted 
-                  playsInline
-                />
-                <div className="absolute top-4 left-4 bg-black/60 backdrop-blur-md text-[9px] font-mono tracking-widest text-blue-400 px-2.5 py-1 rounded-md uppercase border border-white/10">
-                  Live Feed 0{index + 1}
-                </div>
+      <div className="bg-[#070B14] text-white font-sans">
+        {/* --- ACADEMY OVERVIEW & METHODOLOGY (LEFT-ALIGNED, NO EMPTY GAPS) --- */}
+        <section className="py-12 md:py-16 px-4 sm:px-8 md:px-12 lg:px-16 max-w-7xl mx-auto">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            <div className="lg:col-span-7 space-y-4 text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0B1222] border border-[#93C5FD]/30">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#60A5FA]" />
+                <span className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#93C5FD]">
+                  Execution Over Guesswork
+                </span>
               </div>
 
-              {/* Institute & Clickable Location Info */}
-              <div className="space-y-2 px-1">
-                <p className="text-blue-500 font-black tracking-widest text-[10px] uppercase">
-                  {campus.institute}
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.12] text-white">
+                Our Strategy Is Rooted in{' '}
+                <span className="text-[#60A5FA]">Practical Clarity.</span>
+              </h2>
+
+              <p className="text-slate-300 text-sm sm:text-[15px] leading-relaxed">
+                Many traders struggle because charts are overloaded with conflicting indicators and random signals. At Trade Alpha Zone Academy, we focus on clean market structure, liquidity context, defined risk, and repeatable decision-making.
+              </p>
+            </div>
+
+            <div className="lg:col-span-5 rounded-2xl bg-[#0B1222] border border-[#93C5FD]/25 p-6 space-y-3 text-left">
+              <div className="w-10 h-10 rounded-xl bg-[#93C5FD]/10 border border-[#93C5FD]/25 flex items-center justify-center">
+                <GraduationCap className="w-5 h-5 text-[#60A5FA]" />
+              </div>
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#93C5FD]">
+                Mentorship Approach
+              </p>
+              <h3 className="text-lg sm:text-xl font-bold text-white">
+                Disciplined Process & Mindset
+              </h3>
+              <p className="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                Guided by experienced analysts who help students review setups, avoid emotional overtrading, and build consistent habits from day one.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* --- STATS STRIP --- */}
+        <section className="py-10 px-4 sm:px-8 md:px-12 lg:px-16 max-w-7xl mx-auto border-y border-white/[0.08]">
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+            {STATS.map((stat, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.06 }}
+                className="rounded-2xl bg-[#0B1222] border border-white/10 p-5 text-left space-y-1"
+              >
+                <h3 className="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                  {stat.value}
+                </h3>
+                <p className="text-xs text-slate-400 font-medium">
+                  {stat.label}
                 </p>
-                
-                <a 
-                  href={campus.mapUrl} 
-                  target="_blank" 
-                  rel="noopener noreferrer"
-                  className="group flex items-start gap-2 text-zinc-300 hover:text-cyan-400 transition-colors duration-200"
-                >
-                  <MapPin size={14} className="text-zinc-500 group-hover:text-cyan-400 mt-0.5 shrink-0 transition-colors" />
-                  <span className="text-xs font-semibold leading-snug tracking-tight">
-                    {campus.locationName}
-                  </span>
-                </a>
-              </div>
-
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* --- STUDENT FEEDBACK VIDEO SPLIT SECTION (NOW 100% ENGLISH) --- */}
-      <section className="py-12 px-6 max-w-7xl mx-auto border-y border-white/5 relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 md:gap-12 items-center">
-          
-          {/* LEFT SIDE: YouTube Embed Container */}
-          <div className="lg:col-span-5 w-full flex justify-center">
-            <div className="w-full max-w-[340px] aspect-[9/16] rounded-[2.5rem] overflow-hidden border border-white/10 shadow-[0_0_50px_rgba(37,99,235,0.15)] bg-slate-950 relative">
-              <iframe
-                src="https://www.youtube.com/embed/Bg0ji6344pk"
-                title="Trade Alpha Zone Student Feedback"
-                className="w-full h-full object-cover"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                allowFullScreen
-                style={{ border: 0 }}
-              ></iframe>
-            </div>
+              </motion.div>
+            ))}
           </div>
+        </section>
 
-          {/* RIGHT SIDE: English Feedback Content */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <div className="flex items-center justify-center lg:justify-start gap-2.5">
-              <div className="p-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-400">
-                <MessageSquare size={14} />
-              </div>
-              <span className="text-emerald-400 font-bold tracking-widest text-[9px] uppercase">Verified Student Review</span>
+        {/* --- PRACTICAL SESSION VIDEO CARDS (2 CLEAN CARDS, LEFT TEXT) --- */}
+        <section className="py-12 md:py-16 px-4 sm:px-8 md:px-12 lg:px-16 max-w-7xl mx-auto space-y-8">
+          <div className="max-w-2xl text-left space-y-2">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#93C5FD]">
+              <Video className="w-4 h-4 text-[#60A5FA]" />
+              <span>Inside the Learning Sessions</span>
             </div>
-            
-            <h2 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter leading-none text-white">
-              REAL RESULTS FROM <br />
-              OUR PHYSICAL <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-cyan-400">TRADING FLOORS.</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+              Practical Chart <span className="text-[#60A5FA]">Walkthroughs</span>
             </h2>
-            
-            <p className="text-zinc-400 text-sm leading-relaxed font-medium max-w-2xl mx-auto lg:mx-0">
-              Listen directly to the real success stories from our active community members. At Trade Alpha Zone, we move past passive learning; our students trade live on-floor, analyzing institutional order flow and algorithmic price movements in real-time. Watch how raw potential is molded into a structured, highly disciplined execution framework.
+            <p className="text-slate-300 text-sm leading-relaxed">
+              Short session previews showing how we break down price action, structure, and risk rules clearly.
             </p>
+          </div>
 
-            <div className="pt-4 flex flex-wrap justify-center lg:justify-start gap-4">
-              <div className="px-4 py-2 rounded-xl bg-white/[0.02] border border-white/5 flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
-                <span className="text-[10px] font-bold text-zinc-300 uppercase tracking-wider">Live Desk Environment</span>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+            {SESSION_FEEDS.map((item, index) => (
+              <div
+                key={index}
+                className="rounded-2xl bg-[#0B1222] border border-[#93C5FD]/25 p-5 sm:p-6 flex flex-col sm:flex-row items-start gap-5 text-left"
+              >
+                <div className="w-full sm:w-44 aspect-[9/16] rounded-xl overflow-hidden bg-[#070B14] border border-white/10 shrink-0">
+                  <video
+                    src={item.videoSrc}
+                    className="w-full h-full object-cover"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                  />
+                </div>
+
+                <div className="space-y-2.5 flex-1">
+                  <span className="inline-block text-[11px] font-semibold uppercase tracking-wider text-[#93C5FD] bg-[#93C5FD]/10 border border-[#93C5FD]/25 px-3 py-1 rounded-full">
+                    {item.tag}
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-bold text-white">
+                    {item.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    {item.summary}
+                  </p>
+                </div>
               </div>
-              <div className="px-4 py-2 rounded-xl bg-white/[0.02] border border-white/5 flex items-center gap-2">
-                <div className="w-2 h-2 rounded-full bg-blue-500"></div>
-                <span className="text-[10px] font-bold text-zinc-300 uppercase tracking-wider">Verified Account Metrics</span>
+            ))}
+          </div>
+        </section>
+
+        {/* --- STUDENT FEEDBACK VIDEO SPLIT SECTION --- */}
+        <section className="py-12 md:py-16 px-4 sm:px-8 md:px-12 lg:px-16 max-w-7xl mx-auto border-t border-white/[0.08]">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+            <div className="lg:col-span-5 w-full flex justify-center lg:justify-start">
+              <div className="w-full max-w-[320px] aspect-[9/16] rounded-3xl overflow-hidden border border-[#93C5FD]/30 bg-[#0B1222] shadow-[0_20px_50px_rgba(0,0,0,0.55)]">
+                <iframe
+                  src="https://www.youtube.com/embed/Bg0ji6344pk"
+                  title="Trade Alpha Zone Student Feedback"
+                  className="w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  style={{ border: 0 }}
+                />
+              </div>
+            </div>
+
+            <div className="lg:col-span-7 space-y-5 text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0B1222] border border-[#93C5FD]/30">
+                <MessageSquare className="w-3.5 h-3.5 text-[#60A5FA]" />
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#93C5FD]">
+                  Student Perspective
+                </span>
+              </div>
+
+              <h2 className="text-2xl sm:text-4xl font-extrabold tracking-tight leading-[1.12] text-white">
+                Real Feedback From{' '}
+                <span className="text-[#60A5FA]">Our Learners</span>
+              </h2>
+
+              <p className="text-slate-300 text-sm sm:text-[15px] leading-relaxed max-w-2xl">
+                Hear directly from students about how structured guidance, clear chart explanations, and disciplined risk habits helped them approach market analysis with greater confidence.
+              </p>
+
+              <div className="pt-2 flex flex-wrap gap-3">
+                <div className="px-4 py-2 rounded-xl bg-[#0B1222] border border-white/10 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#60A5FA]" />
+                  <span className="text-xs font-medium text-slate-200">
+                    Structured Chart Sessions
+                  </span>
+                </div>
+                <div className="px-4 py-2 rounded-xl bg-[#0B1222] border border-white/10 flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-[#93C5FD]" />
+                  <span className="text-xs font-medium text-slate-200">
+                    Practical Mentor Review
+                  </span>
+                </div>
               </div>
             </div>
           </div>
+        </section>
 
-        </div>
-      </section>
-
-      {/* --- ACADEMY STATS COUNTER --- */}
-      <section className="py-16 px-6 max-w-7xl mx-auto border-b border-white/5">
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-          {stats.map((stat, i) => (
-            <motion.div 
-              key={i}
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.1 }}
-              className="text-center md:text-left md:border-l md:border-white/5 md:pl-8 first:border-0"
-            >
-              <h3 className="text-4xl md:text-6xl font-black text-white italic tracking-tighter mb-1">{stat.value}</h3>
-              <p className="text-[10px] font-bold text-zinc-500 tracking-widest uppercase">{stat.label}</p>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* --- METHODOLOGY & FOUNDER PITCH --- */}
-      <section className="py-24 px-6 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center border-b border-white/5">
-        
-        {/* Left Side: Business Mentality */}
-        <div className="lg:col-span-7 space-y-6">
-          <div className="flex items-center gap-3">
-             <div className="h-[2px] w-8 bg-blue-600"></div>
-             <span className="text-blue-500 font-bold tracking-widest text-[9px] uppercase">Execution Over Theory</span>
+        {/* --- CORE ACADEMY PILLARS (LEFT TEXT, NO EMPTY SPACE) --- */}
+        <section className="py-12 md:py-20 px-4 sm:px-8 md:px-12 lg:px-16 max-w-7xl mx-auto border-t border-white/[0.08] space-y-8">
+          <div className="max-w-2xl text-left space-y-2">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#93C5FD]">
+              Why Learn With TAZ
+            </p>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white">
+              Core Learning <span className="text-[#60A5FA]">Pillars</span>
+            </h2>
           </div>
-          <h2 className="text-4xl md:text-6xl font-black uppercase italic tracking-tighter leading-none">
-            OUR STRATEGY IS <br />ROOTED IN <span className="text-blue-500">REALITY.</span>
-          </h2>
-          <p className="text-zinc-400 text-sm leading-relaxed font-medium">
-            Most institutional charts look confusing because people teach them with outdated methods. We specialize strictly in raw market mechanics, algorithmic order flow, and structural precision. We eliminate guesswork so you can view markets like a professional data scientist.
-          </p>
-        </div>
 
-        {/* Right Side: Chief Mentor Focus Card */}
-        <div className="lg:col-span-5 bg-gradient-to-b from-white/[0.03] to-transparent border border-white/5 p-8 rounded-[35px] relative overflow-hidden">
-          <div className="absolute -top-12 -right-12 w-32 h-32 bg-blue-600/10 blur-2xl rounded-full"></div>
-          <GraduationCap className="text-blue-500 mb-6" size={36} />
-          <p className="text-[9px] font-black text-blue-400 tracking-widest uppercase mb-1">Chief Instructor Panel</p>
-          <h4 className="text-2xl font-black text-white tracking-tight uppercase mb-4">Elite Mindset Mentorship</h4>
-          <p className="text-zinc-400 text-xs leading-relaxed font-medium">
-            Led by professional operators with years of chart data experience. Our physical campus infrastructure mimics proprietary trading desks to cultivate unmatched mechanical discipline.
-          </p>
-        </div>
-      </section>
-
-      {/* --- PHYSICAL PERKS & CAMPUS FACILITIES --- */}
-      <section className="py-24 px-6 max-w-7xl mx-auto space-y-16">
-        <div className="text-center max-w-xl mx-auto space-y-3">
-          <h2 className="text-3xl md:text-5xl font-black uppercase italic tracking-tighter">THE CAMPUS PREMIUMS</h2>
-          <p className="text-zinc-500 font-bold tracking-widest text-[10px] uppercase">Why Serious Traders Choose Alpha Zone</p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {perks.map((perk, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="bg-[#0a1120]/30 border border-white/5 rounded-3xl p-8 hover:border-blue-500/30 transition-all duration-300 flex flex-col justify-between"
-            >
-              <div className="space-y-6">
-                <div className="w-12 h-12 rounded-2xl bg-blue-600/10 border border-blue-500/20 flex items-center justify-center">
-                  {perk.icon}
-                </div>
-                <h3 className="text-xl font-black tracking-tight uppercase text-white">{perk.title}</h3>
-                <p className="text-zinc-400 text-xs leading-relaxed font-medium">{perk.desc}</p>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-    </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {PERKS.map((perk, i) => {
+              const IconComponent = perk.icon;
+              return (
+                <motion.div
+                  key={i}
+                  initial={{ opacity: 0, y: 14 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: i * 0.08 }}
+                  className="rounded-2xl bg-[#0B1222] border border-[#93C5FD]/20 hover:border-[#93C5FD]/50 p-6 space-y-4 text-left transition-all duration-200"
+                >
+                  <div className="w-11 h-11 rounded-xl bg-[#93C5FD]/10 border border-[#93C5FD]/25 flex items-center justify-center">
+                    <IconComponent className="w-5 h-5 text-[#60A5FA]" />
+                  </div>
+                  <h3 className="text-lg font-bold text-white">
+                    {perk.title}
+                  </h3>
+                  <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                    {perk.desc}
+                  </p>
+                </motion.div>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+      <StudentFeedbackMarquee/>
+    </>
   );
 };
 
