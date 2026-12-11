@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { ChevronRight } from 'lucide-react';
 
 // Ek hi common banner image jo har inner page par default use hogi
-import defaultBannerImg from '../assets/page-banner.png';
+import defaultBannerImg from '../assets/page-banner.webp';
 
 const PageBannerHero = ({
   badge = 'Trade Alpha Zone',

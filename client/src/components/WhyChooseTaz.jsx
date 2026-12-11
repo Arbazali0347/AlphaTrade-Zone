@@ -9,8 +9,8 @@ import {
 } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
-import whyChooseBg from '../assets/why-choose-taz-bg.png';
-import mobBgWhy from '../assets/mob-bg-why.png';
+import whyChooseBg from '../assets/why-choose-taz-bg.webp';
+import mobBgWhy from '../assets/mob-bg-why.webp';
 
 const REASONS = [
   "Expert Trading Education",

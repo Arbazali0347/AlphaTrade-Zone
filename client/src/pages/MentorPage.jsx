@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, Users, Camera, Play, Shield, Activity } from 'lucide-react';
-import logo from "/logo.png";
+import logo from "/logo.webp";
 import Hamza_image_1 from "../assets/hamza-1.webp"
 import Hamza_image_2 from "../assets/hamza-2.webp"
 import Hamza_image_3 from "../assets/hamza-3.webp"

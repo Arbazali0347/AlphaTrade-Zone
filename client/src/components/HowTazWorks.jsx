@@ -9,8 +9,8 @@ import {
 } from 'lucide-react';
 
 // Apni images yahan set kar lena:
-import howItWorksBg from '../assets/how-taz-works.png';
-import mobHowItWorksBg from '../assets/mob-bg-why.png';
+import howItWorksBg from '../assets/how-taz-works.webp';
+import mobHowItWorksBg from '../assets/mob-bg-why.webp';
 
 const STEPS = [
   {

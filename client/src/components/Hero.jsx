@@ -3,8 +3,8 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import { GraduationCap, TrendingUp, Settings, ArrowRight, Play } from 'lucide-react';
 
-import desktopHeroImg from "../assets/desktop-hero.png";
-import mobImage from "../assets/mobile-hero.png";
+import desktopHeroImg from "../assets/desktop-hero.webp";
+import mobImage from "../assets/mobile-hero.webp";
 
 const NewHero = ({ onWatchIntro }) => {
   const navigate = useNavigate();

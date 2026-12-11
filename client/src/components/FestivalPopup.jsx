@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   Loader2,
   GraduationCap,
+  Info,
 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import emailjs from '@emailjs/browser';
@@ -28,24 +29,23 @@ const AdmissionPopup = () => {
     whatsappNumber: '',
     contactNumber: '',
     city: '',
-    course: 'TAZ Free Trading Course',
+    course: 'TAZ Free Trading Course (Center Charges Apply)',
     message: '',
   });
 
+  // Har page load / reload par popup open hoga (except /contact aur /join)
   useEffect(() => {
     if (location.pathname === '/contact' || location.pathname === '/join') {
       setIsVisible(false);
       return;
     }
 
-    const isClosed = sessionStorage.getItem('taz_admission_popup_closed');
-    if (!isClosed) {
-      const timer = setTimeout(() => {
-        setIsVisible(true);
-      }, 600);
-      return () => clearTimeout(timer);
-    }
-  }, [location.pathname]);
+    const timer = setTimeout(() => {
+      setIsVisible(true);
+    }, 600);
+
+    return () => clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
     if (!isVisible) return;
@@ -62,7 +62,6 @@ const AdmissionPopup = () => {
       e.stopPropagation();
     }
     setIsVisible(false);
-    sessionStorage.setItem('taz_admission_popup_closed', 'true');
   };
 
   const handleChange = (e) => {
@@ -86,7 +85,7 @@ const AdmissionPopup = () => {
           whatsappNumber: '',
           contactNumber: '',
           city: '',
-          course: 'TAZ Free Trading Course',
+          course: 'TAZ Free Trading Course (Center Charges Apply)',
           message: '',
         });
       },
@@ -143,7 +142,7 @@ const AdmissionPopup = () => {
                     Request Submitted
                   </h3>
                   <p className="text-xs sm:text-sm text-slate-300 max-w-xs leading-relaxed">
-                    Thank you! Our team will contact you shortly on WhatsApp regarding your Free Course seat.
+                    Thank you! Our team will contact you shortly on WhatsApp with batch and center charges details.
                   </p>
                 </div>
                 <button
@@ -160,36 +159,47 @@ const AdmissionPopup = () => {
                 <div className="pr-9 space-y-1">
                   <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#93C5FD]/15 border border-[#93C5FD]/35 text-[#93C5FD] text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
                     <GraduationCap className="w-3.5 h-3.5 text-[#60A5FA]" />
-                    <span>Free Course</span>
+                    <span>Free Course · Center Charges Apply</span>
                   </div>
                   <h2 className="text-lg sm:text-2xl font-extrabold tracking-tight text-white leading-tight">
                     Quick <span className="text-[#60A5FA]">Admission</span>
                   </h2>
                   <p className="text-[11px] sm:text-xs text-slate-300 leading-snug">
-                    Zero to pro trading guidance · 1 Month · Only nominal center charges apply.
+                    Zero to pro trading guidance · 1 Month structured training.
                   </p>
                 </div>
 
                 {/* Short Key Highlights Strip */}
                 <div className="grid grid-cols-3 gap-2 text-center">
-                  <div className="rounded-xl bg-[#070B14] border border-white/10 py-1.5 px-2">
+                  <div className="rounded-xl bg-[#070B14] border border-[#93C5FD]/30 py-1.5 px-1.5">
                     <span className="text-xs font-bold text-[#93C5FD] block">
-                      FREE
+                      FREE Tuition
                     </span>
-                    <span className="text-[10px] text-slate-400">Tuition</span>
+                    <span className="text-[10px] text-slate-300 font-medium">
+                      + Center Charges
+                    </span>
                   </div>
-                  <div className="rounded-xl bg-[#070B14] border border-white/10 py-1.5 px-2">
+                  <div className="rounded-xl bg-[#070B14] border border-white/10 py-1.5 px-1.5">
                     <span className="text-xs font-bold text-white block">
                       01 Month
                     </span>
                     <span className="text-[10px] text-slate-400">Training</span>
                   </div>
-                  <div className="rounded-xl bg-[#070B14] border border-white/10 py-1.5 px-2">
+                  <div className="rounded-xl bg-[#070B14] border border-white/10 py-1.5 px-1.5">
                     <span className="text-xs font-bold text-white block">
                       Zero → Pro
                     </span>
                     <span className="text-[10px] text-slate-400">Structured</span>
                   </div>
+                </div>
+
+                {/* Center Charges Clear Note */}
+                <div className="rounded-xl bg-[#070B14] border border-[#93C5FD]/25 px-3 py-2 flex items-start gap-2">
+                  <Info className="w-3.5 h-3.5 text-[#60A5FA] shrink-0 mt-0.5" />
+                  <p className="text-[11px] text-slate-300 leading-snug">
+                    <span className="text-white font-semibold">Note:</span> Course tuition is completely free; only{' '}
+                    <span className="text-[#93C5FD] font-semibold">Center Charges</span> apply for campus facilities, desks & live trading floor setup.
+                  </p>
                 </div>
 
                 {/* Form */}

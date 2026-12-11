@@ -7,7 +7,7 @@ import {
   FaInstagram,
   FaTiktok,
 } from 'react-icons/fa';
-import logo from '/logo2.png';
+import logo from '/logo2.webp';
 import { Link } from 'react-router-dom';
 
 const NAV_LINKS = [

@@ -4,7 +4,7 @@ import { motion } from 'framer-motion';
 import { ArrowRight, GraduationCap, CheckCircle2 } from 'lucide-react';
 import { FaWhatsapp } from 'react-icons/fa';
 import { CONTACT_INFO } from '../data/data';
-import heroBannerImg from '../assets/page-banner.png'; // Apni hero banner wali image ka exact path yahan set karein
+import heroBannerImg from '../assets/page-banner.webp'; // Apni hero banner wali image ka exact path yahan set karein
 
 const CtaWithBannerImage = ({
   badge = 'Free Course · Limited Seats',
